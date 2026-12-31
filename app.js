@@ -6,7 +6,7 @@ const safeUrl=s=>{try{const u=new URL(s,location.href);return ['https:','http:']
 const parse=s=>new Date(...s.split('-').map((n,i)=>Number(n)-(i===1?1:0)));
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const koreaNow=()=>parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date()));
-let cursor=koreaNow();cursor.setDate(1);let filter='전체',view='list',events=[],loaded=false;
+let cursor=koreaNow();cursor.setDate(1);let filter='전체',view='calendar',events=[],loaded=false;
 const params=new URLSearchParams(location.search);if(/^\d{4}-(0[1-9]|1[0-2])$/.test(params.get('month')||''))cursor=parse(params.get('month')+'-01');if(['전체','IDC · IE',...Object.keys(cats)].includes(params.get('filter')))filter=params.get('filter');if(['list','calendar'].includes(params.get('view')))view=params.get('view');
 $('#search').value=params.get('q')||'';
 let allUpcoming=view==='list'&&(params.get('scope')==='upcoming'||!params.has('month'));
