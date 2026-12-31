@@ -5,7 +5,11 @@ const escapeHTML=s=>String(s??" ").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;
 const $=s=>document.querySelector(s);
 
 async function check(){const {data:{session}}=await sb.auth.getSession();toggle(!!session);if(session)loadEvents()}
-function toggle(on){$("#loginView").classList.toggle("hidden",on);$("#adminView").classList.toggle("hidden",!on)}
+function toggle(on){
+  $("#loginView").classList.toggle("hidden",on);
+  $("#adminView").classList.toggle("hidden",!on);
+  if(!on) window.DSPromo?.reset();
+}
 $("#loginForm").onsubmit=async e=>{e.preventDefault();const email=$("#email").value.trim(),password=$("#password").value;const {error}=await sb.auth.signInWithPassword({email,password});if(error)return alert(error.message);toggle(true);loadEvents()}
 $("#logout").onclick=async()=>{await sb.auth.signOut();toggle(false)}
 
@@ -56,7 +60,9 @@ $("#cancelEdit").onclick=resetForm;
 async function loadEvents(){
   const {data,error}=await sb.from("events").select("*").order("start_date");
   if(error)return alert(error.message);
+  if($("#adminView").classList.contains("hidden"))return;
   allEvents=(data||[]).map(DSCalendarColors.decode);renderAdminEvents();
+  window.DSPromo?.load(allEvents);
 }
 function addItem(e){
   const d=document.createElement("div");
@@ -65,6 +71,13 @@ function addItem(e){
   d.className="adminitem";
   DSCalendarColors.paint(d,e);
   d.innerHTML=`<div><h3>${escapeHTML(e.title)}</h3><p>${dateLabel} · ${e.category} · ${e.status}</p></div><div class="actions"><button class="btn edit">수정</button><button class="btn danger del">삭제</button></div>`;
+  if(window.DSPromo){
+    const share=document.createElement("button");
+    share.className="btn promo-single";share.type="button";
+    share.textContent="홍보";share.setAttribute("aria-label",e.title+" 홍보자료 만들기");
+    share.onclick=()=>window.DSPromo.open(e);
+    d.querySelector(".actions").prepend(share);
+  }
   d.querySelector(".edit").onclick=()=>{
     editingId=e.id;customEventColor=e.color||null;
     ["title","start_date","category","status","location","description","detail_url"].forEach(k=>$("#"+k).value=e[k]||"");

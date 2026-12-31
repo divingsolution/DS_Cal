@@ -1,0 +1,93 @@
+/* Scoped to the authenticated schedule editor. */
+.promo-actions,.promo-line,.promo-month,#pmPager,#pmSubjectRow,.promo-save,#pmPosition,#promoOpen {
+  display:flex;align-items:center;gap:10px
+}
+.promo-actions,.promo-save {flex-wrap:wrap}
+#promoOpen {gap:8px}
+#promoOpen:disabled {opacity:.5;cursor:wait}
+.adminitem .btn.promo-single {color:#006990;border-color:#bfdfef;background:#eff9ff}
+#adminView.promo-mode > .page-heading,#adminView.promo-mode > .admin-grid,
+#promoPanel [hidden],#promoPanel[hidden] {display:none!important}
+#promoPanel {--ink:#0e3652;--blue:#006e9a;--soft:#eff5f8;--trim:#d9e6ed;color:var(--ink)}
+#promoHeading:focus {outline:none}
+#promoPanel .page-heading p:not(.eyebrow) {color:#526d7e;line-height:1.65}
+#promoPanel .page-heading {align-items:center}
+#promoPanel :focus-visible {outline:3px solid #0f94c9;outline-offset:2px}
+#promoPanel button {font-size:14px;white-space:nowrap;font-weight:650;transition:background-color .14s,border-color .14s}
+#promoPanel button:not(.primary-button,.secondary-button) {border:0;background:none;padding:6px;color:var(--blue)}
+#promoPanel button:hover:not(:disabled) {filter:brightness(.93)}
+#promoPanel button:disabled {opacity:.42;cursor:default}
+#promoPanel .secondary-button {box-shadow:none;border-radius:10px;padding:11px 15px}
+#promoPanel .primary-button {background:var(--blue);border-radius:10px;padding:12px 20px}
+.promo-grid {display:grid;align-items:start;gap:20px;grid-template-columns:minmax(375px, .94fr) minmax(0,1.18fr)}
+.promo-card {min-width:0;background:#fff;padding:23px 25px;border:1px solid var(--trim);border-radius:20px}
+.promo-line {justify-content:space-between;flex-wrap:wrap;gap:8px}
+.promo-line h2 {margin:0;font-size:19px;letter-spacing:-.045em}
+.promo-month {gap:0;background:#f4f9fb;border:1px solid var(--trim);border-radius:11px}
+.promo-month select {font-size:15px;font-weight:700;cursor:pointer;border:none;background:transparent;color:inherit;text-align:center;padding:6px 0}
+#promoPanel .promo-month button,#promoPanel #pmPager button {font:500 24px/1 system-ui;padding:4px 11px 8px}
+.promo-filter {margin:12px 0 5px}
+#pmCount {font-size:13px;color:#35607c;font-weight:600}
+#promoPanel .promo-filter button,#promoPanel #pmResetStyle,#promoPanel #pmLink,#promoPanel #pmRegenerate {font-size:13px}
+#pmEvents {max-height:296px;overflow:auto;border-top:1px solid var(--trim);border-bottom:1px solid var(--trim);overscroll-behavior:contain}
+#pmEvents:has(> p) {padding:20px 8px;text-align:center;color:#637b8b;font-size:14px}
+#pmEvents label {display:grid;align-items:center;grid-template-columns:20px 1fr auto;gap:11px;padding:13px 6px;cursor:pointer}
+#pmEvents label+label {border-top:1px solid #ebf1f5}
+#pmEvents label:hover {background:#f8fbfd}
+#pmEvents input {width:18px;height:18px;accent-color:var(--blue);margin:0;cursor:pointer}
+#pmEvents b {display:block;font-size:15px;overflow-wrap:anywhere}
+#pmEvents small {display:block;font-size:12px;color:#5a7486;margin-top:4px;overflow-wrap:anywhere}
+#pmEvents em {background:#eef2f5;color:#526b7b;font-size:12px;font-weight:700;font-style:normal;padding:5px 9px;border-radius:8px}
+#pmEvents em[data-state="모집중"] {background:#def7f3;color:#006960}
+#pmEvents em[data-state="마감임박"] {background:#fff2e3;color:#a04409}
+.promo-hint {margin:9px 0 0;color:#577182;font-size:12px;line-height:1.7;word-break:keep-all}
+.promo-sub {margin-top:24px}
+.promo-label {display:block;margin:14px 0 7px;font-size:13px;font-weight:650}
+.promo-label small {font-size:12px;color:#617483;font-weight:400;margin-left:2px}
+#promoPanel :is(input:not([type]),textarea) {width:100%;min-width:0;font-size:15px;line-height:1.6;background:white;color:#0f334b;border:1px solid #cbdce4;padding:10px 13px;border-radius:10px}
+#pmPhotos,.promo-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#promoPanel #pmPhotos button {position:relative;height:68px;color:#fff;overflow:hidden;background-size:cover;background-position:center;border-radius:10px;isolation:isolate}
+#promoPanel #pmPhotos button[data-photo="reef"] {background-image:url("images/diver-coral.jpg");background-position:50% 25%}
+#promoPanel #pmPhotos button[data-photo="diver"] {background-image:url("images/divers.jpg");background-position:50% 40%}
+#pmPhotos [data-photo]::before,#pmOwn.has-photo::before {position:absolute;content:"";inset:0;background:#01244566;z-index:-1}
+#promoPanel #pmPhotos #pmOwn:not(.has-photo) {background:#f5fafc;border:1px dashed #89b3c8;color:var(--blue)}
+#pmPhotos [aria-pressed="true"] {outline:2px solid #0089bf;outline-offset:2px}
+#pmPosition {font-size:13px;font-weight:600;gap:16px;margin-top:15px}
+#pmCrop {flex:1;min-width:0;accent-color:var(--blue)}
+#pmSize,#pmLength {font-size:13px;color:#4f7185;font-variant-numeric:tabular-nums}
+.promo-tabs {margin:16px 0;background:var(--soft);border-radius:12px;padding:4px;gap:2px}
+#promoPanel .promo-tabs button {color:#526c7a;border-radius:9px;padding:10px 2px}
+#promoPanel .promo-tabs [aria-pressed="true"] {color:var(--blue);background:white;box-shadow:0 1px 5px #18395220}
+.promo-stage {display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:250px;background:#edf3f6;border-radius:13px;padding:18px}
+#pmEmpty {font-size:14px;line-height:1.7;color:#5b7381;text-align:center;word-break:keep-all}
+#pmCanvas {display:block;max-width:100%;max-height:575px;width:auto;height:auto;box-shadow:0 4px 16px #203c5618}
+#pmPager {justify-content:center;gap:18px;margin-top:8px;font-variant-numeric:tabular-nums;font-size:14px}
+.promo-save {margin-top:14px}
+.promo-save button {flex:1}
+.promo-text {grid-column:1/-1}
+#pmSubjectRow {margin-bottom:10px}
+#promoPanel #pmSubject {font-weight:650}
+#promoPanel #pmBody {resize:vertical;line-height:1.8;margin-bottom:10px}
+#pmToast {position:fixed;left:50%;transform:translateX(-50%);bottom:36px;z-index:20;background:#0b3550;color:white;font-size:14px;padding:12px 22px;border-radius:12px;box-shadow:0 10px 32px #18384c28;width:max-content;max-width:90%;text-align:center}
+@media (min-width:801px) and (max-width:1070px){
+  .admin-grid {grid-template-columns:minmax(310px,.88fr) minmax(0,1.12fr)}
+  .adminitem {grid-template-columns:1fr;gap:8px}
+  .promo-card {padding:18px}
+  .promo-grid {gap:12px;grid-template-columns:1fr 1fr}
+}
+@media (max-width:800px){
+  .promo-grid {grid-template-columns:minmax(0,1fr);gap:14px}
+  .promo-card {padding:18px 15px;border-radius:16px}
+  #promoPanel .page-heading {align-items:flex-start}
+  #promoPanel .page-heading h1 {font-size:26px}
+  #promoPanel :is(input:not([type]),textarea) {font-size:16px}
+  #promoPanel .promo-tabs button,#promoPanel #pmPhotos button {font-size:13px}
+  .promo-stage {padding:10px}
+  #pmCanvas {max-height:70vh}
+  #pmEvents {max-height:246px}
+  .promo-line h2 {font-size:17px}
+  #promoPanel .promo-month button {padding-left:8px;padding-right:8px}
+  #promoPanel .primary-button,#promoPanel .secondary-button {padding:11px 13px}
+  .promo-actions {gap:6px}
+  .promo-actions button {font-size:14px}
+}
