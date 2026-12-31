@@ -128,8 +128,7 @@
     ctx.drawImage(m.logo,40,fy-lh/2,lw,lh);
     ctx.globalCompositeOperation='source-over';
     if(m.pageCount>1)fit((m.page+1)+' / '+m.pageCount,361,fy,105,19,700,sea);
-    fit('ds-cal.vercel.app',756,fy-16,300,23,800,ink,'right');
-    fit('다이빙솔루션  ·  010-9879-6365',756,fy+17,318,19,600,secondary,'right');
+    fit('다이빙솔루션  ·  010-9879-6365',756,fy,328,21,700,ink,'right');
     return trimmed;
   };
 })();
