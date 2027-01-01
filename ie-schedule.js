@@ -1,1 +1,14 @@
 window.IE_SCHEDULE = [{"id": "ie-2026-02-07", "title": "PADI IE 강사시험", "start_date": "2026-02-07", "end_date": "2026-02-08", "category": "강사시험", "status": "모집중", "location": "제주", "description": "IDC 교육 일정은 현재 자격과 준비 상태에 맞춰 상담 후 안내합니다.", "detail_url": "ie-2026.html", "reference": true}, {"id": "ie-2026-04-18", "title": "PADI IE 강사시험", "start_date": "2026-04-18", "end_date": "2026-04-19", "category": "강사시험", "status": "모집중", "location": "제주", "description": "IDC 교육 일정은 현재 자격과 준비 상태에 맞춰 상담 후 안내합니다.", "detail_url": "ie-2026.html", "reference": true}, {"id": "ie-2026-06-20", "title": "PADI IE 강사시험", "start_date": "2026-06-20", "end_date": "2026-06-21", "category": "강사시험", "status": "모집중", "location": "제주", "description": "IDC 교육 일정은 현재 자격과 준비 상태에 맞춰 상담 후 안내합니다.", "detail_url": "ie-2026.html", "reference": true}, {"id": "ie-2026-07-18", "title": "PADI IE 강사시험", "start_date": "2026-07-18", "end_date": "2026-07-19", "category": "강사시험", "status": "모집중", "location": "강원도 양양", "description": "IDC 교육 일정은 현재 자격과 준비 상태에 맞춰 상담 후 안내합니다.", "detail_url": "ie-2026.html", "reference": true}, {"id": "ie-2026-08-22", "title": "PADI IE 강사시험", "start_date": "2026-08-22", "end_date": "2026-08-23", "category": "강사시험", "status": "모집중", "location": "제주", "description": "IDC 교육 일정은 현재 자격과 준비 상태에 맞춰 상담 후 안내합니다.", "detail_url": "ie-2026.html", "reference": true}, {"id": "ie-2026-09-19", "title": "PADI IE 강사시험", "start_date": "2026-09-19", "end_date": "2026-09-20", "category": "강사시험", "status": "모집중", "location": "강원도 양양", "description": "IDC 교육 일정은 현재 자격과 준비 상태에 맞춰 상담 후 안내합니다.", "detail_url": "ie-2026.html", "reference": true}, {"id": "ie-2026-10-24", "title": "PADI IE 강사시험", "start_date": "2026-10-24", "end_date": "2026-10-25", "category": "강사시험", "status": "모집중", "location": "제주", "description": "IDC 교육 일정은 현재 자격과 준비 상태에 맞춰 상담 후 안내합니다.", "detail_url": "ie-2026.html", "reference": true}, {"id": "ie-2026-12-12", "title": "PADI IE 강사시험", "start_date": "2026-12-12", "end_date": "2026-12-13", "category": "강사시험", "status": "모집중", "location": "제주", "description": "IDC 교육 일정은 현재 자격과 준비 상태에 맞춰 상담 후 안내합니다.", "detail_url": "ie-2026.html", "reference": true}];
+
+// PADI Asia Pacific lists starting dates only. The start is not the exam duration.
+const padiIE2027Source = 'https://www.padi.com/sites/default/files/documents/2026-08/2027-PAP-IE-Calendar.pdf';
+window.IE_SCHEDULE.push(...[
+  ['02-13','제주'], ['04-10','제주'], ['06-19','제주'], ['07-24','강원'],
+  ['08-21','제주'], ['09-25','강원'], ['10-23','제주'], ['12-11','제주']
+].map(([md,location])=>({
+  id: 'ie-2027-'+md, title: 'PADI IE 강사시험 시작 · '+location,
+  start_date: '2027-'+md, end_date: null, category: '강사시험',
+  location, status: '일정 안내', reference: true, startOnly: true,
+  description: 'PADI가 발표한 국내 IE 시작일입니다. 세부 장소와 종료일은 별도로 확인해 주세요. 강사개발과정(IDC) 등록과 시험 준비 상담은 희망 지역·시험일·현재 자격을 카카오톡으로 보내 주세요.',
+  detail_url: 'ie-2027.html#ie-2027-'+md
+})));

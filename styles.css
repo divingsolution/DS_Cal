@@ -19,3 +19,77 @@
 
 /* Compact schedule bars */
 .event-layer{gap:4px 3px;padding-bottom:10px}.event-bar{height:28px;min-height:28px;padding:3px 7px;border-radius:4px;font-weight:500;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none}@media(max-width:720px){.event-bar{height:26px;min-height:26px;padding:3px 5px;line-height:18px}}
+
+/* 2027 schedule overview */
+.view-switch button { white-space:nowrap }
+#yearView[aria-pressed=true] { background:#075e86; color:#fff }
+#yearView:not([aria-pressed=true]) { color:#055f88; font-weight:700 }
+#annual {padding:16px clamp(15px,2.2vw,26px) 22px}
+.year-hint, .year-actions, .year-tools {display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px}
+.year-tools {justify-content:space-between; margin-bottom:17px}
+.year-hint {color:#4d687a; font-size:13px; word-break:keep-all; margin:0; line-height:1.6}
+.year-hint a, .year-actions a {text-decoration:underline; text-underline-offset:3px; color:#075e86}
+.year-actions a {font-size:13px; font-weight:650}
+.year-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.year-month {border:1px solid #d8e7ee; border-radius:14px; padding:15px; background:white; min-width:0}
+.year-month>button.ym-head {font-size:19px; line-height:1.3; font-weight:750; color:#143e5c; display:flex; justify-content:space-between; width:100%; align-items:center; margin:0 0 8px; padding:4px 0 10px; border:none; border-radius:0; border-bottom:1px solid #e3edf3}
+.ym-head span {font-size:12px; font-weight:500; color:#42677e}
+.ym-head:hover span {text-decoration:underline}
+.year-entry {width:100%; text-align:left; display:grid; margin-top:7px; padding:10px 12px; font-size:14px; border:0; border-radius:8px; line-height:1.5; color:#153753; word-break:keep-all; overflow-wrap:anywhere}
+button.year-entry:hover {box-shadow:inset 0 0 0 2px #1679ac}
+.year-entry strong {font-weight:700; margin:2px 0}
+.year-entry small {font-size:12px; color:#37566b}
+.year-entry time {font-size:13px; font-weight:650; color:#183f56}
+.year-break {background:#fff5ef; color:#993816; border:1px dashed #e8bcaa; display:flex; flex-wrap:wrap; gap:0 8px; align-items:center}
+.year-break span {font-size:12px}
+.year-empty {color:#617989; font-size:13px; margin:12px 0 8px}
+.year-warning {font-size:14px; color:#973915; padding:12px 0 0; font-weight:550}
+.calendar-contact {position:fixed; right:max(20px,calc((100vw - 1160px)/2)); bottom:calc(16px + env(safe-area-inset-bottom)); z-index:10; display:flex; align-items:center; gap:9px; background:#ffdf35; padding:12px 19px; font-size:14px; font-weight:750; line-height:22px; color:#332114; border-radius:28px; box-shadow:0 3px 17px #0f315625}
+.calendar-contact:hover {color:#241707; background:#ffd523}
+.calendar-contact svg {flex:none; fill:currentColor}
+body {padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+html {scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.dialog-actions {flex-wrap:wrap; gap:12px}
+.dialog-actions #contactEvent {color:#352313; background:#ffdf35; border-radius:9px; line-height:1.5; font-weight:700; padding:10px 14px}
+#detailDescription {white-space:pre-line; overflow-wrap:anywhere}
+@media(max-width:980px) {.year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{flex-wrap:wrap; gap:12px}}
+@media(max-width:660px) {
+  .year-grid {grid-template-columns:1fr; gap:12px}
+  #annual {padding-top:12px}
+  .year-tools {align-items:flex-start; gap:12px}
+  .year-actions {gap:10px 14px}
+  .year-entry {font-size:15px}
+  .year-entry time, .year-entry small {font-size:13px}
+  .calendar-contact {right:14px; font-size:13px; padding:11px 17px}
+  .results-heading {gap:8px;flex-wrap:wrap}
+  .toolbar .month-nav {min-width:0}
+  .toolbar .month-nav h2 {flex:1 0 calc(100% - 100px)}
+  .year-hint {display:block}
+  .year-hint a {display:inline-block; margin:0 2px}
+}
+@media(max-width:380px) {.header .official-logo{width:min(148px,38vw)}.header nav{gap:4px}.header nav .admin-link{font-size:10px; white-space:nowrap}}
+@media print {.calendar-contact{display:none}.year-month{break-inside:avoid}}
+
+/* Calendar cover. Keep the event grid separate from the photograph. */
+main .intro.photo-intro{position:relative;display:flex;isolation:isolate;align-items:flex-start;gap:20px;justify-content:center;flex-direction:column;overflow:hidden;background:#edf8fc;border-radius:18px;padding:clamp(26px,3vw,44px) clamp(24px,4vw,62px);margin:10px 0 17px}
+.photo-intro:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f1faff 2%,#f1faff 28%,rgba(241,250,255,.91) 37%,rgba(240,250,255,.08) 59%,transparent 75%),url("images/diver-coral.jpg") right 23% / 69% auto no-repeat;z-index:-1}
+.intro.photo-intro h1{font-size:clamp(33px,3.1vw,48px);font-weight:800;line-height:1.2;letter-spacing:-.054em;color:#0a324e;margin:11px 0}
+.photo-intro h1 span{color:#006f83}
+.intro.photo-intro p:not(.eyebrow){color:#254d65;line-height:1.5;letter-spacing:-.03em;font-weight:530}
+.photo-intro .share-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-start;margin:0}
+.photo-intro .share-actions>*{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:39px;border-radius:10px;font-size:13px;text-decoration:none;padding:9px 14px;font-weight:700;letter-spacing:-.035em}
+.photo-intro .ask{background:#fee146;color:#332219}
+.photo-intro .ask:hover{background:#ffed79}
+@media(max-width:950px){.photo-intro:before{background-position:left, right 20%;background-size:auto,70% auto}.intro.photo-intro h1{font-size:32px}.photo-intro .share-actions>*{padding:8px 10px;font-size:12px}}
+@media(max-width:730px){
+ main .intro.photo-intro{padding:21px 18px 17px;gap:21px;border-radius:15px}
+ .photo-intro:before{background:linear-gradient(90deg,rgba(238,250,255,.98) 1%,rgba(238,250,255,.9) 29%,rgba(238,250,255,0) 71%),linear-gradient(0deg,#eaf9ff 7%,rgba(234,249,255,.75) 23%,transparent 53%),url("images/diver-coral.jpg") right 22% / 78% auto no-repeat}
+ .intro.photo-intro h1{font-size:clamp(26px,5.3vw,31px);margin:8px 0;line-height:1.14}
+ .photo-intro h1 span{display:block}
+ .intro.photo-intro .eyebrow{font-size:9px;letter-spacing:1.6px;color:#144763}
+ .intro.photo-intro p:not(.eyebrow){font-size:12px;max-width:164px;word-break:keep-all}
+ .photo-intro .share-actions{gap:6px;width:100%}
+ .photo-intro .share-actions>*{font-size:clamp(11px,3.2vw,13px);padding:7px 5px;min-height:38px;flex:1;white-space:nowrap}
+ .photo-intro .share-actions>.ask{flex:1.54}
+ .photo-intro #copyLink{background:white}
+}
